@@ -2,37 +2,59 @@
   "agent_type": "BaseAgentCrypto",
   "market": "crypto",
   "environment": "local",
-  "description": "Configuração padrão Bybit Crypto (AI-Trader) usando Google Gemini API — Modo Paper Real-Time por segurança",
+  "description": "Configuração padrão Bybit Crypto (AI-Trader) com modelos Flagship/Pro do Google Gemini",
   "date_range": {
     "init_date": "2025-11-01",
     "end_date": "2025-11-15"
   },
   "models": [
     {
-      "name": "gemini-2.5-flash",
-      "basemodel": "gemini-2.5-flash",
-      "signature": "gemini-2.5-flash-bybit",
+      "name": "gemini-3.1-pro-preview",
+      "basemodel": "gemini-3.1-pro-preview",
+      "signature": "gemini-3.1-pro-bybit",
       "openai_base_url": "https://generativelanguage.googleapis.com/v1beta/openai/",
-      "enabled": true
+      "enabled": true,
+      "comment": "Modelo Pro de raciocínio avançado para workflows agênticos e tool-calling"
+    },
+    {
+      "name": "gemini-3.8-flash",
+      "basemodel": "gemini-3.8-flash",
+      "signature": "gemini-3.8-flash-bybit",
+      "openai_base_url": "https://generativelanguage.googleapis.com/v1beta/openai/",
+      "enabled": false,
+      "comment": "Modelo GA rápido de alta performance para agentes"
+    },
+    {
+      "name": "gemini-4-neon",
+      "basemodel": "gemini-4-neon",
+      "signature": "gemini-4-neon-bybit",
+      "openai_base_url": "https://generativelanguage.googleapis.com/v1beta/openai/",
+      "enabled": false,
+      "comment": "Tier Gemini 4 Frontier (requer liberação na chave API)"
+    },
+    {
+      "name": "gemini-4-carbon",
+      "basemodel": "gemini-4-carbon",
+      "signature": "gemini-4-carbon-bybit",
+      "openai_base_url": "https://generativelanguage.googleapis.com/v1beta/openai/",
+      "enabled": false,
+      "comment": "Tier Gemini 4 Deep Reasoning (requer liberação na chave API)"
     },
     {
       "name": "gemini-2.5-pro",
       "basemodel": "gemini-2.5-pro",
       "signature": "gemini-2.5-pro-bybit",
       "openai_base_url": "https://generativelanguage.googleapis.com/v1beta/openai/",
-      "enabled": false
+      "enabled": false,
+      "comment": "Fallback estável Gemini 2.5 Pro"
     },
     {
-      "name": "deepseek-chat",
-      "basemodel": "deepseek/deepseek-chat",
-      "signature": "deepseek-chat-bybit",
-      "enabled": false
-    },
-    {
-      "name": "gpt-4o-mini",
-      "basemodel": "gpt-4o-mini",
-      "signature": "gpt-4o-mini-bybit",
-      "enabled": false
+      "name": "gemini-2.5-flash",
+      "basemodel": "gemini-2.5-flash",
+      "signature": "gemini-2.5-flash-bybit",
+      "openai_base_url": "https://generativelanguage.googleapis.com/v1beta/openai/",
+      "enabled": false,
+      "comment": "Fallback rápido e econômico"
     }
   ],
   "agent_config": {
