@@ -3,6 +3,7 @@
 ai_exchange/.env
 data/.runtime_env.json
 data/paper_account.json
+data/daily_positions_meta.json
 data/agent_data*/
 legacy/config/paper_account.json
 

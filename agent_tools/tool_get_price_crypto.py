@@ -270,6 +270,31 @@ def get_crypto_microstructure(
         return {"success": False, "error": str(e), "symbol": symbol}
 
 
+@mcp.tool()
+def get_daily_quant_briefing(
+    symbols_csv: str = "",
+    exchange: str = "bybit",
+    testnet: bool = True
+) -> Dict[str, Any]:
+    """
+    Scan Bybit USDT Perpetuals on 1D + 4H timeframes with EMA200 Macro Filter,
+    L2 Order Book Imbalance (OBI), Funding Rate Squeeze, and A+ Daily Setups.
+    """
+    try:
+        from tools.daily_quant_signals import scan_daily_universe
+
+        manager = CryptoExchangeManager(exchange, testnet)
+        symbols = [s.strip() for s in symbols_csv.split(",") if s.strip()] if symbols_csv else None
+        report = scan_daily_universe(manager, symbols=symbols)
+        return {
+            "success": True,
+            "timestamp": datetime.now().isoformat(),
+            **report,
+        }
+    except Exception as e:
+        return {"success": False, "error": str(e)}
+
+
 # Start MCP server
 if __name__ == "__main__":
     port = int(os.getenv("GETPRICE_CRYPTO_HTTP_PORT", "8004"))
