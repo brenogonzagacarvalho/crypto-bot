@@ -2,35 +2,19 @@
   "agent_type": "BaseAgentCrypto",
   "market": "crypto",
   "environment": "local",
-  "description": "Configuração oficial Bybit Crypto (AI-Trader) usando modelos Gemini 4 via Google Gemini API",
+  "description": "Configuração oficial Bybit Crypto (AI-Trader) usando Google Gemini API",
   "date_range": {
     "init_date": "2025-11-01",
     "end_date": "2025-11-15"
   },
   "models": [
     {
-      "name": "gemini-4-neon",
-      "basemodel": "gemini-4-neon",
-      "signature": "gemini-4-neon-bybit",
+      "name": "gemini-helium",
+      "basemodel": "gemini-helium",
+      "signature": "gemini-helium-bybit",
       "openai_base_url": "https://generativelanguage.googleapis.com/v1beta/openai/",
       "enabled": true,
-      "comment": "Gemini 4 Neon — Inteligência de fronteira com alta velocidade para agentes de trading (Padrão)"
-    },
-    {
-      "name": "gemini-4-carbon",
-      "basemodel": "gemini-4-carbon",
-      "signature": "gemini-4-carbon-bybit",
-      "openai_base_url": "https://generativelanguage.googleapis.com/v1beta/openai/",
-      "enabled": false,
-      "comment": "Gemini 4 Carbon — Modelo de raciocínio mais forte do Google (análise profunda)"
-    },
-    {
-      "name": "gemini-4-argon",
-      "basemodel": "gemini-4-argon",
-      "signature": "gemini-4-argon-bybit",
-      "openai_base_url": "https://generativelanguage.googleapis.com/v1beta/openai/",
-      "enabled": false,
-      "comment": "Gemini 4 Argon — Raciocínio de fronteira eficiente com menor gasto de tokens por turno"
+      "comment": "Gemini Helium — Modelo rápido e eficiente padrão do Google para workflows agênticos (liberado na sua chave)"
     },
     {
       "name": "gemini-4-hydrogen",
@@ -38,21 +22,37 @@
       "signature": "gemini-4-hydrogen-bybit",
       "openai_base_url": "https://generativelanguage.googleapis.com/v1beta/openai/",
       "enabled": false,
-      "comment": "Gemini 4 Hydrogen — Rápido e eficiente para workflows agênticos frequentes"
+      "comment": "Gemini 4 Hydrogen — Modelo geral de raciocínio (liberado na sua chave)"
     },
     {
-      "name": "gemini-3.8-flash",
-      "basemodel": "gemini-3.8-flash",
-      "signature": "gemini-3.8-flash-bybit",
+      "name": "gemini-3.5-flash-lite",
+      "basemodel": "gemini-3.5-flash-lite",
+      "signature": "gemini-3.5-flash-lite-bybit",
       "openai_base_url": "https://generativelanguage.googleapis.com/v1beta/openai/",
       "enabled": false,
-      "comment": "Gemini 3.8 Flash — Workhorse GA de baixa latência"
+      "comment": "Gemini 3.5 Flash-Lite — Ultra-rápido, menor latência e altíssima disponibilidade"
+    },
+    {
+      "name": "gemini-4-neon",
+      "basemodel": "gemini-4-neon",
+      "signature": "gemini-4-neon-bybit",
+      "openai_base_url": "https://generativelanguage.googleapis.com/v1beta/openai/",
+      "enabled": false,
+      "comment": "Gemini 4 Neon — Inteligência de fronteira (requer billing / créditos Google AI Pro vinculados no AI Studio)"
+    },
+    {
+      "name": "gemini-4-carbon",
+      "basemodel": "gemini-4-carbon",
+      "signature": "gemini-4-carbon-bybit",
+      "openai_base_url": "https://generativelanguage.googleapis.com/v1beta/openai/",
+      "enabled": false,
+      "comment": "Gemini 4 Carbon — Raciocínio mais profundo (requer billing / créditos Google AI Pro vinculados no AI Studio)"
     }
   ],
   "agent_config": {
     "max_steps": 15,
-    "max_retries": 3,
-    "base_delay": 1.0,
+    "max_retries": 5,
+    "base_delay": 2.0,
     "initial_cash": 1000.0
   },
   "crypto_config": {

@@ -28,36 +28,38 @@ load_dotenv(PROJECT_ROOT / ".env", override=True)
 
 def fetch_available_gemini_models(api_key: str):
     url = "https://generativelanguage.googleapis.com/v1beta/models"
-    resp = requests.get(url, params={"key": api_key, "pageSize": 200}, timeout=20)
+    resp = requests.get(url, headers={"x-goog-api-key": api_key}, params={"pageSize": 200}, timeout=20)
     resp.raise_for_status()
     data = resp.json()
     models = []
+    deprecated_prefixes = ("gemini-2.5-", "gemini-2.0-", "gemini-1.5-", "gemini-4-argon")
     for item in data.get("models", []):
         methods = item.get("supportedGenerationMethods", [])
         if "generateContent" not in methods:
             continue
         raw_name = item.get("name", "")
         model_id = raw_name.replace("models/", "")
-        # Filtra apenas modelos de texto/raciocínio Gemini (remove embedding/imagen/aqa/tts)
         low = model_id.lower()
         if not low.startswith("gemini-"):
             continue
-        if any(skip in low for skip in ("embedding", "imagen", "tts", "aqa", "audio", "robotics", "computer-use")):
+        if any(low.startswith(dep) for dep in deprecated_prefixes):
+            continue
+        if any(skip in low for skip in ("embedding", "imagen", "image", "tts", "aqa", "audio", "robotics", "computer-use", "transcribe", "live", "omni")):
             continue
         models.append({
             "id": model_id,
             "displayName": item.get("displayName", model_id),
             "inputTokenLimit": item.get("inputTokenLimit", 0),
         })
-    # Ordena colocando Gemini 4 (Carbon > Neon > Argon > Hydrogen) e Gemini 3 no topo
+    # Ordena colocando Gemini 4 (Carbon > Neon > Helium > Hydrogen) e Gemini 3 no topo
     def sort_key(m):
         mid = m["id"].lower()
-        gen = 4 if "gemini-4" in mid else (3 if "gemini-3" in mid else (2 if "gemini-2.5" in mid else 1))
+        gen = 4 if ("gemini-4" in mid or "helium" in mid) else (3 if "gemini-3" in mid else 1)
         if "carbon" in mid:
             tier = 5
         elif "neon" in mid:
             tier = 4
-        elif "argon" in mid or "pro" in mid or "ultra" in mid:
+        elif "helium" in mid or "pro" in mid:
             tier = 3
         elif "hydrogen" in mid or ("flash" in mid and "lite" not in mid):
             tier = 2
