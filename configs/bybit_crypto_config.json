@@ -2,35 +2,19 @@
   "agent_type": "BaseAgentCrypto",
   "market": "crypto",
   "environment": "local",
-  "description": "Configuração padrão Bybit Crypto (AI-Trader) com modelos Flagship/Pro do Google Gemini",
+  "description": "Configuração oficial Bybit Crypto (AI-Trader) usando modelos Gemini 4 via Google Gemini API",
   "date_range": {
     "init_date": "2025-11-01",
     "end_date": "2025-11-15"
   },
   "models": [
     {
-      "name": "gemini-3.1-pro-preview",
-      "basemodel": "gemini-3.1-pro-preview",
-      "signature": "gemini-3.1-pro-bybit",
-      "openai_base_url": "https://generativelanguage.googleapis.com/v1beta/openai/",
-      "enabled": true,
-      "comment": "Modelo Pro de raciocínio avançado para workflows agênticos e tool-calling"
-    },
-    {
-      "name": "gemini-3.8-flash",
-      "basemodel": "gemini-3.8-flash",
-      "signature": "gemini-3.8-flash-bybit",
-      "openai_base_url": "https://generativelanguage.googleapis.com/v1beta/openai/",
-      "enabled": false,
-      "comment": "Modelo GA rápido de alta performance para agentes"
-    },
-    {
       "name": "gemini-4-neon",
       "basemodel": "gemini-4-neon",
       "signature": "gemini-4-neon-bybit",
       "openai_base_url": "https://generativelanguage.googleapis.com/v1beta/openai/",
-      "enabled": false,
-      "comment": "Tier Gemini 4 Frontier (requer liberação na chave API)"
+      "enabled": true,
+      "comment": "Gemini 4 Neon — Inteligência de fronteira com alta velocidade para agentes de trading (Padrão)"
     },
     {
       "name": "gemini-4-carbon",
@@ -38,23 +22,31 @@
       "signature": "gemini-4-carbon-bybit",
       "openai_base_url": "https://generativelanguage.googleapis.com/v1beta/openai/",
       "enabled": false,
-      "comment": "Tier Gemini 4 Deep Reasoning (requer liberação na chave API)"
+      "comment": "Gemini 4 Carbon — Modelo de raciocínio mais forte do Google (análise profunda)"
     },
     {
-      "name": "gemini-2.5-pro",
-      "basemodel": "gemini-2.5-pro",
-      "signature": "gemini-2.5-pro-bybit",
+      "name": "gemini-4-argon",
+      "basemodel": "gemini-4-argon",
+      "signature": "gemini-4-argon-bybit",
       "openai_base_url": "https://generativelanguage.googleapis.com/v1beta/openai/",
       "enabled": false,
-      "comment": "Fallback estável Gemini 2.5 Pro"
+      "comment": "Gemini 4 Argon — Raciocínio de fronteira eficiente com menor gasto de tokens por turno"
     },
     {
-      "name": "gemini-2.5-flash",
-      "basemodel": "gemini-2.5-flash",
-      "signature": "gemini-2.5-flash-bybit",
+      "name": "gemini-4-hydrogen",
+      "basemodel": "gemini-4-hydrogen",
+      "signature": "gemini-4-hydrogen-bybit",
       "openai_base_url": "https://generativelanguage.googleapis.com/v1beta/openai/",
       "enabled": false,
-      "comment": "Fallback rápido e econômico"
+      "comment": "Gemini 4 Hydrogen — Rápido e eficiente para workflows agênticos frequentes"
+    },
+    {
+      "name": "gemini-3.8-flash",
+      "basemodel": "gemini-3.8-flash",
+      "signature": "gemini-3.8-flash-bybit",
+      "openai_base_url": "https://generativelanguage.googleapis.com/v1beta/openai/",
+      "enabled": false,
+      "comment": "Gemini 3.8 Flash — Workhorse GA de baixa latência"
     }
   ],
   "agent_config": {

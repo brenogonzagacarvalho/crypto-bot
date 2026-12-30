@@ -49,11 +49,20 @@ def fetch_available_gemini_models(api_key: str):
             "displayName": item.get("displayName", model_id),
             "inputTokenLimit": item.get("inputTokenLimit", 0),
         })
-    # Ordena colocando versões mais novas (4, 3, 2.5) e Pro no topo
+    # Ordena colocando Gemini 4 (Carbon > Neon > Argon > Hydrogen) e Gemini 3 no topo
     def sort_key(m):
         mid = m["id"].lower()
         gen = 4 if "gemini-4" in mid else (3 if "gemini-3" in mid else (2 if "gemini-2.5" in mid else 1))
-        tier = 3 if any(t in mid for t in ("carbon", "neon", "ultra", "pro")) else (2 if "flash" in mid and "lite" not in mid else 1)
+        if "carbon" in mid:
+            tier = 5
+        elif "neon" in mid:
+            tier = 4
+        elif "argon" in mid or "pro" in mid or "ultra" in mid:
+            tier = 3
+        elif "hydrogen" in mid or ("flash" in mid and "lite" not in mid):
+            tier = 2
+        else:
+            tier = 1
         return (-gen, -tier, mid)
 
     models.sort(key=sort_key)
