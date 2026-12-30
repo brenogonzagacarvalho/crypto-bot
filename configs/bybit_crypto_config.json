@@ -2,17 +2,25 @@
   "agent_type": "BaseAgentCrypto",
   "market": "crypto",
   "environment": "local",
-  "description": "Configuração padrão Bybit Crypto (AI-Trader) — Modo Paper Real-Time por segurança",
+  "description": "Configuração padrão Bybit Crypto (AI-Trader) usando Google Gemini API — Modo Paper Real-Time por segurança",
   "date_range": {
     "init_date": "2025-11-01",
     "end_date": "2025-11-15"
   },
   "models": [
     {
-      "name": "gpt-4o-mini",
-      "basemodel": "gpt-4o-mini",
-      "signature": "gpt-4o-mini-bybit",
+      "name": "gemini-2.5-flash",
+      "basemodel": "gemini-2.5-flash",
+      "signature": "gemini-2.5-flash-bybit",
+      "openai_base_url": "https://generativelanguage.googleapis.com/v1beta/openai/",
       "enabled": true
+    },
+    {
+      "name": "gemini-2.5-pro",
+      "basemodel": "gemini-2.5-pro",
+      "signature": "gemini-2.5-pro-bybit",
+      "openai_base_url": "https://generativelanguage.googleapis.com/v1beta/openai/",
+      "enabled": false
     },
     {
       "name": "deepseek-chat",
@@ -21,15 +29,9 @@
       "enabled": false
     },
     {
-      "name": "claude-3.7-sonnet",
-      "basemodel": "anthropic/claude-3.7-sonnet",
-      "signature": "claude-3.7-sonnet-bybit",
-      "enabled": false
-    },
-    {
-      "name": "gemini-2.5-flash",
-      "basemodel": "google/gemini-2.5-flash",
-      "signature": "gemini-2.5-flash-bybit",
+      "name": "gpt-4o-mini",
+      "basemodel": "gpt-4o-mini",
+      "signature": "gpt-4o-mini-bybit",
       "enabled": false
     }
   ],

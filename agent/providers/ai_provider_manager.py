@@ -66,13 +66,29 @@ class AIProviderManager:
     def _init_providers(self):
         """Initialize all available providers"""
 
+        # Google Gemini (Priority 1 - Official OpenAI-compatible endpoint)
+        gemini_key = (os.getenv("GEMINI_API_KEY") or os.getenv("GOOGLE_API_KEY") or "").strip()
+        if gemini_key:
+            self.providers["gemini"] = ProviderConfig(
+                name="Google Gemini",
+                base_url=os.getenv("GEMINI_API_BASE", "https://generativelanguage.googleapis.com/v1beta/openai/"),
+                api_key=gemini_key,
+                priority=1,
+                rate_limit_per_min=60,
+                rate_limit_per_day=1500,
+                cost_per_1k_tokens=0.0003,
+                enabled=True
+            )
+            self.stats["gemini"] = ProviderStats()
+            print("✅ Google Gemini provider initialized (Priority 1)")
+
         # GitHub Models (Free)
         if os.getenv("OPENAI_API_KEY", "").startswith("ghp_"):
             self.providers["github_models"] = ProviderConfig(
                 name="GitHub Models",
                 base_url="https://models.inference.ai.azure.com",
                 api_key=os.getenv("OPENAI_API_KEY"),
-                priority=1,
+                priority=2,
                 rate_limit_per_min=15,
                 rate_limit_per_day=150,
                 cost_per_1k_tokens=0.0,  # Free!
@@ -87,7 +103,7 @@ class AIProviderManager:
                 name="Anthropic Claude",
                 base_url="https://api.anthropic.com",
                 api_key=os.getenv("ANTHROPIC_API_KEY"),
-                priority=2,
+                priority=3,
                 rate_limit_per_min=50,
                 rate_limit_per_day=10000,
                 cost_per_1k_tokens=0.003,  # $0.003 per 1K tokens
@@ -102,7 +118,7 @@ class AIProviderManager:
                 name="OpenAI",
                 base_url=os.getenv("OPENAI_API_BASE", "https://api.openai.com/v1"),
                 api_key=os.getenv("OPENAI_API_KEY"),
-                priority=3,
+                priority=4,
                 rate_limit_per_min=500,
                 rate_limit_per_day=100000,
                 cost_per_1k_tokens=0.005,  # $0.005 per 1K tokens (GPT-4o)

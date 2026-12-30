@@ -287,15 +287,31 @@ class BaseAgent:
         # Set log path
         self.base_log_path = log_path or "./data/agent_data"
 
-        # Set OpenAI configuration
-        if openai_base_url == None:
-            self.openai_base_url = os.getenv("OPENAI_API_BASE")
+        # Resolve AI provider credentials (supports Google Gemini via GEMINI_API_KEY natively)
+        is_gemini_model = "gemini" in (self.basemodel or "").lower()
+        gemini_key = (os.getenv("GEMINI_API_KEY") or os.getenv("GOOGLE_API_KEY") or "").strip()
+        gemini_base = os.getenv("GEMINI_API_BASE", "https://generativelanguage.googleapis.com/v1beta/openai/")
+
+        if openai_base_url is None:
+            env_base = (os.getenv("OPENAI_API_BASE") or "").strip()
+            if is_gemini_model and (gemini_key or not env_base):
+                self.openai_base_url = gemini_base
+            else:
+                self.openai_base_url = env_base or (gemini_base if gemini_key and not os.getenv("OPENAI_API_KEY") else None)
         else:
             self.openai_base_url = openai_base_url
-        if openai_api_key == None:
-            self.openai_api_key = os.getenv("OPENAI_API_KEY")
+
+        if openai_api_key is None:
+            if is_gemini_model and gemini_key:
+                self.openai_api_key = gemini_key
+            else:
+                self.openai_api_key = (os.getenv("OPENAI_API_KEY") or "").strip() or gemini_key or None
         else:
             self.openai_api_key = openai_api_key
+
+        if self.openai_base_url and "generativelanguage.googleapis.com" in self.openai_base_url:
+            if self.basemodel.startswith("google/"):
+                self.basemodel = self.basemodel.split("/", 1)[1]
 
         # Initialize components
         self.client: Optional[MultiServerMCPClient] = None

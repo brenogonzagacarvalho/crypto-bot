@@ -133,15 +133,32 @@ class BaseAgentCrypto:
         # Set log path
         self.base_log_path = log_path or "./data/agent_data_crypto"
 
-        # Set OpenAI configuration
-        if openai_base_url == None:
-            self.openai_base_url = os.getenv("OPENAI_API_BASE")
+        # Resolve AI provider credentials (Google Gemini first when gemini model or GEMINI_API_KEY is configured)
+        is_gemini_model = "gemini" in (self.basemodel or "").lower()
+        gemini_key = (os.getenv("GEMINI_API_KEY") or os.getenv("GOOGLE_API_KEY") or "").strip()
+        gemini_base = os.getenv("GEMINI_API_BASE", "https://generativelanguage.googleapis.com/v1beta/openai/")
+
+        if openai_base_url is None:
+            env_base = (os.getenv("OPENAI_API_BASE") or "").strip()
+            if is_gemini_model and (gemini_key or not env_base):
+                self.openai_base_url = gemini_base
+            else:
+                self.openai_base_url = env_base or (gemini_base if gemini_key and not os.getenv("OPENAI_API_KEY") else None)
         else:
             self.openai_base_url = openai_base_url
-        if openai_api_key == None:
-            self.openai_api_key = os.getenv("OPENAI_API_KEY")
+
+        if openai_api_key is None:
+            if is_gemini_model and gemini_key:
+                self.openai_api_key = gemini_key
+            else:
+                self.openai_api_key = (os.getenv("OPENAI_API_KEY") or "").strip() or gemini_key or None
         else:
             self.openai_api_key = openai_api_key
+
+        # Google's official OpenAI-compatible endpoint expects "gemini-2.5-flash", not "google/gemini-2.5-flash"
+        if self.openai_base_url and "generativelanguage.googleapis.com" in self.openai_base_url:
+            if self.basemodel.startswith("google/"):
+                self.basemodel = self.basemodel.split("/", 1)[1]
 
         # Initialize components
         self.client: Optional[MultiServerMCPClient] = None
@@ -182,10 +199,10 @@ class BaseAgentCrypto:
         """Initialize MCP client and AI model"""
         print(f"🚀 Initializing crypto agent: {self.signature}")
 
-        # Validate OpenAI configuration
+        # Validate AI provider configuration
         if not self.openai_api_key:
             raise ValueError(
-                "❌ OpenAI API key not set. Please configure OPENAI_API_KEY in environment or config file."
+                "❌ API key not set. Please configure GEMINI_API_KEY (or OPENAI_API_KEY) in your .env file."
             )
         if not self.openai_base_url:
             print("⚠️  OpenAI base URL not set, using default")

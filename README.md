@@ -45,7 +45,7 @@ pip install -r requirements.txt
 ### 2. Configurar Variáveis de Ambiente (`.env`)
 Copie `.env.example` para `.env` (se ainda não existir) e preencha:
 - **Bybit:** `BYBIT_API_KEY` e `BYBIT_API_SECRET`
-- **Modelo de IA (para agentes LLM):** `OPENAI_API_KEY` (ou `OPENAI_API_BASE` + chave do provedor como OpenRouter, DeepSeek, GitHub Models, Anthropic, etc.)
+- **Google Gemini (Padrão):** `GEMINI_API_KEY` (gere gratuitamente no [Google AI Studio](https://aistudio.google.com/apikey)) — o agente usa automaticamente `gemini-2.5-flash` via endpoint oficial `https://generativelanguage.googleapis.com/v1beta/openai/` (também é possível habilitar `gemini-2.5-pro` em `configs/bybit_crypto_config.json`).
 
 ### 3. Executar pelo Launcher Interativo (Windows)
 ```powershell
