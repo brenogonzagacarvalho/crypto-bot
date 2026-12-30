@@ -1,0 +1,53 @@
+{
+  "agent_type": "BaseAgentCrypto",
+  "market": "crypto",
+  "environment": "local",
+  "description": "Configuração padrão Bybit Crypto (AI-Trader) — Modo Paper Real-Time por segurança",
+  "date_range": {
+    "init_date": "2025-11-01",
+    "end_date": "2025-11-15"
+  },
+  "models": [
+    {
+      "name": "gpt-4o-mini",
+      "basemodel": "gpt-4o-mini",
+      "signature": "gpt-4o-mini-bybit",
+      "enabled": true
+    },
+    {
+      "name": "deepseek-chat",
+      "basemodel": "deepseek/deepseek-chat",
+      "signature": "deepseek-chat-bybit",
+      "enabled": false
+    },
+    {
+      "name": "claude-3.7-sonnet",
+      "basemodel": "anthropic/claude-3.7-sonnet",
+      "signature": "claude-3.7-sonnet-bybit",
+      "enabled": false
+    },
+    {
+      "name": "gemini-2.5-flash",
+      "basemodel": "google/gemini-2.5-flash",
+      "signature": "gemini-2.5-flash-bybit",
+      "enabled": false
+    }
+  ],
+  "agent_config": {
+    "max_steps": 15,
+    "max_retries": 3,
+    "base_delay": 1.0,
+    "initial_cash": 1000.0
+  },
+  "crypto_config": {
+    "exchanges": ["bybit"],
+    "primary_exchange": "bybit",
+    "asset_type": "derivatives",
+    "testnet": true,
+    "leverage": 10,
+    "min_volume_usd": 1000000
+  },
+  "log_config": {
+    "log_path": "./data/agent_data_crypto"
+  }
+}

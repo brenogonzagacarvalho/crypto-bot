@@ -1,5 +1,28 @@
-flask>=3.0.0
-ccxt>=4.0.0
-python-dotenv>=1.0.0
-pywebview>=5.0.0
+# ==========================================
+# HKUDS AI-Trader Core & MCP Services
+# ==========================================
+langchain==1.0.2
+langchain-openai==1.0.1
+langchain-mcp-adapters==0.1.11
+# FastMCP 2.12 uses the pre-2.13 Pydantic typing API.
+pydantic>=2.11,<2.13
+python-dotenv
+requests
+ccxt
+filelock
+fastmcp==2.12.5
+PyYAML
+yfinance
 
+# ==========================================
+# Quant Backtest & Interactive Dashboard
+# ==========================================
+streamlit>=1.28.0
+plotly>=5.18.0
+pandas>=2.0.0
+numpy>=1.24.0
+
+# ==========================================
+# Legacy Bot Compatibility (legacy/)
+# ==========================================
+flask>=3.0.0

@@ -1,17 +1,24 @@
 # Variáveis de ambiente e credenciais
 .env
-config/paper_account.json
+ai_exchange/.env
+data/.runtime_env.json
+data/paper_account.json
+data/agent_data*/
+legacy/config/paper_account.json
 
 # Logs do sistema
 logs/
+legacy/logs/
 *.log
 
-# Caches do Python
+# Caches do Python & Node
 __pycache__/
 *.pyc
 *.pyo
 *.pyd
 .Python
+node_modules/
+ai_exchange/service/frontend/dist/
 
 # PyInstaller (Arquivos de Build e Compilação)
 build/
@@ -22,6 +29,11 @@ dist/
 venv/
 env/
 .venv/
+
+# Bancos de dados locais
+*.db
+*.sqlite
+*.sqlite3
 
 # Arquivos do OS (Mac/Windows)
 .DS_Store
